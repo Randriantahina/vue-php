@@ -1,0 +1,33 @@
+<?php
+
+require_once __DIR__ . '/../Repositories/AuthRepository.php';
+
+class AuthService
+{
+  private AuthRepository $authRepo;
+
+  public function __construct()
+  {
+    $this->authRepo = new AuthRepository();
+  }
+
+  public function login(string $username, string $password): ?array
+  {
+    $user = $this->authRepo->findByUsername($username);
+    if (!$user) {
+      return ['error' => 'User not found'];
+    }
+    if (!password_verify($password, $user['password'])) {
+      return ['error' => 'Invalid password'];
+    }
+
+    $token = bin2hex(random_bytes(32));
+
+    return [
+      'success'  => true,
+      'token'    => $token,
+      'username' => $user['username'],
+      'message'  => 'Connexion réussie'
+    ];
+  }
+}
