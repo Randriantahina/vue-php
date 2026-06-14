@@ -11,10 +11,10 @@ class AuthRepository
     $this->pdo = Database::getConnection();
   }
 
-  public function findByUsername(string $username): ?array
+  public function findByEmail(string $email): ?array
   {
-    $stmt = $this->pdo->prepare("SELECT * FROM users WHERE username = :username");
-    $stmt->execute(['username' => $username]);
+    $stmt = $this->pdo->prepare("SELECT * FROM users WHERE email = :email");
+    $stmt->execute(['email' => $email]);
     return $stmt->fetch(PDO::FETCH_ASSOC);
   }
 }

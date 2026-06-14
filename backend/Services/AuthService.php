@@ -11,9 +11,9 @@ class AuthService
     $this->authRepo = new AuthRepository();
   }
 
-  public function login(string $username, string $password): ?array
+  public function login(string $email, string $password): ?array
   {
-    $user = $this->authRepo->findByUsername($username);
+    $user = $this->authRepo->findByEmail($email);
     if (!$user) {
       return ['error' => 'User not found'];
     }
@@ -27,6 +27,7 @@ class AuthService
       'success'  => true,
       'token'    => $token,
       'username' => $user['username'],
+      'email'    => $user['email'],
       'message'  => 'Connexion réussie'
     ];
   }
