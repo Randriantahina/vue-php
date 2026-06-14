@@ -11,7 +11,7 @@ class AuthController
     $this->authService = new AuthService();
   }
 
-  public function login()
+  public function login(?array $authUser = null)
   {
     $data     = json_decode(file_get_contents('php://input'), true);
     $email    = $data['email'] ?? '';

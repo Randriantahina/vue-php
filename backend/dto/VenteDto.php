@@ -3,7 +3,7 @@
 class VenteDto
 {
   public ?int $id = null;
-  public int $user_id;
+  public ?int $user_id;
   public string $product_number;
   public float $price;
   public int $quantity;

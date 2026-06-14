@@ -14,7 +14,7 @@ ALTER TABLE users ADD COLUMN token VARCHAR(64) NULL;
 
 CREATE TABLE sales (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
+  user_id INT NULL,
   product_number VARCHAR(255) NOT NULL,
   quantity INT NOT NULL,
   design VARCHAR(255) NOT NULL,

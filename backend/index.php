@@ -32,17 +32,18 @@ foreach ($routes as [$routeMethod, $routePath, $controllerClass, $action, $requi
   $pattern = '#^' . $pattern . '$#';
 
   if ($method === $routeMethod && preg_match($pattern, $uri, $matches)) {
+    $authUser = null;
     if ($requiresAuth) {
-      AuthMiddleware::handle();
+      $authUser = AuthMiddleware::handle();
     }
 
     $id         = isset($matches[1]) ? (int) $matches[1] : null;
     $controller = new $controllerClass();
 
     if ($id !== null) {
-      $controller->$action($id);
+      $controller->$action($id, $authUser);
     } else {
-      $controller->$action();
+      $controller->$action($authUser);
     }
     exit;
   }
