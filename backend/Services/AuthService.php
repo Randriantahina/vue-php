@@ -22,6 +22,7 @@ class AuthService
     }
 
     $token = bin2hex(random_bytes(32));
+    $this->authRepo->saveToken($user['id'], $token);
 
     return [
       'success'  => true,
