@@ -1,4 +1,4 @@
-const BASE = 'http://localhost/backend/index.php'
+const BASE = import.meta.env.VITE_API_URL
 
 export async function apiFetch(path: string, options: RequestInit = {}) {
   const token = localStorage.getItem('token')
