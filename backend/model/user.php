@@ -7,10 +7,10 @@ class user
   public string $email;
   public string $password;
 
-  public function __construct(string $username, string $email, string $password)
+  public function __construct(array $data)
   {
-    $this->username = $username;
-    $this->email = $email;
-    $this->password = $password;
+    $this->username = $data['username'];
+    $this->email = $data['email'];
+    $this->password = $data['password'];
   }
 }

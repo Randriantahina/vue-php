@@ -9,12 +9,12 @@ class Vente
   public int $quantity;
   public string $design;
 
-  public function __construct(int $user_id, string $product_number, float $price, int $quantity, string $design)
+  public function __construct(array $data)
   {
-    $this->user_id = $user_id;
-    $this->product_number = $product_number;
-    $this->price = $price;
-    $this->quantity = $quantity;
-    $this->design = $design;
+    $this->user_id = $data['user_id'];
+    $this->product_number = $data['product_number'];
+    $this->price = $data['price'];
+    $this->quantity = $data['quantity'];
+    $this->design = $data['design'];
   }
 }
