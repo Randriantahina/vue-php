@@ -46,15 +46,15 @@ watch(() => store.bilan, buildChart)
     <div class="stats">
       <div class="stat-card">
         <span class="label">Montant minimal</span>
-        <span class="value">{{ store.bilan?.min?.toFixed(2) ?? '—' }} €</span>
+        <span class="value">{{ store.bilan ? Number(store.bilan.min).toFixed(2) : '—' }} €</span>
       </div>
       <div class="stat-card">
         <span class="label">Montant maximal</span>
-        <span class="value">{{ store.bilan?.max?.toFixed(2) ?? '—' }} €</span>
+        <span class="value">{{ store.bilan ? Number(store.bilan.max).toFixed(2) : '—' }} €</span>
       </div>
       <div class="stat-card highlight">
         <span class="label">Total</span>
-        <span class="value">{{ store.bilan?.total?.toFixed(2) ?? '—' }} €</span>
+        <span class="value">{{ store.bilan ? Number(store.bilan.total).toFixed(2) : '—' }} €</span>
       </div>
     </div>
 

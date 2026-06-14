@@ -15,6 +15,8 @@ class Database
       try {
         self::$pdo = new PDO("mysql:host=$host;dbname=$db", $username, $password);
         self::$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        self::$pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
+        self::$pdo->setAttribute(PDO::ATTR_STRINGIFY_FETCHES, false);
       } catch (PDOException $e) {
         die("Error: " . $e->getMessage());
       }

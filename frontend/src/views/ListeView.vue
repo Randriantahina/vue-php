@@ -73,9 +73,9 @@ async function remove(id: number) {
         <tbody>
           <tr v-for="v in store.ventes" :key="v.id">
             <td>{{ v.design }}</td>
-            <td>{{ v.price.toFixed(2) }}</td>
+            <td>{{ Number(v.price).toFixed(2) }}</td>
             <td>{{ v.quantity }}</td>
-            <td>{{ (v.price * v.quantity).toFixed(2) }}</td>
+            <td>{{ (Number(v.price) * Number(v.quantity)).toFixed(2) }}</td>
             <td class="actions">
               <button class="btn-edit" @click="startEdit(v)">Modifier</button>
               <button class="btn-delete" @click="remove(v.id)">Supprimer</button>
