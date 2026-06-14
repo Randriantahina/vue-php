@@ -11,7 +11,7 @@ class VenteDto
 
   public function __construct(array $data)
   {
-    $this->user_id = $data['user_id'];
+    $this->user_id = $data['user_id'] ?? null;
     $this->product_number = $data['product_number'];
     $this->price = $data['price'];
     $this->quantity = $data['quantity'];
