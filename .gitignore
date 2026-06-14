@@ -1,24 +1,7 @@
 # Environment
 backend/.env
 
-# PHP dependencies
-backend/vendor/
-
-# Logs
-backend/*.log
-backend/logs/
-
-# Frontend (à compléter selon le framework choisi)
 frontend/node_modules/
 frontend/.env
 frontend/dist/
 frontend/build/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-
-# OS
-.DS_Store
-Thumbs.db
