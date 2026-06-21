@@ -1,28 +1,28 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useVentesStore } from '@/stores/ventes'
-import type { Vente } from '@/models'
+import type { Materiel } from '@/models'
 
 const store = useVentesStore()
-const editing = ref<Vente | null>(null)
+const editing = ref<Materiel | null>(null)
 
-onMounted(() => store.fetchVentes())
+onMounted(() => store.fetchMateriels())
 
-function startEdit(vente: Vente) {
-  editing.value = { ...vente }
+function startEdit(m: Materiel) {
+  editing.value = { ...m }
 }
 
 async function saveEdit() {
   if (!editing.value) return
   const { id, ...payload } = editing.value
-  await store.updateVente(id, payload)
+  await store.updateMateriel(id, payload)
   editing.value = null
 }
 
 async function remove(id: number) {
-  if (confirm('Supprimer cette vente ?')) {
+  if (confirm('Supprimer ce matériel ?')) {
     store.message = ''
-    await store.deleteVente(id)
+    await store.deleteMateriel(id)
   }
 }
 </script>
@@ -30,14 +30,14 @@ async function remove(id: number) {
 <template>
   <div class="page">
     <div class="card">
-      <h2>Liste des ventes</h2>
+      <h2>Liste des matériels</h2>
 
       <div v-if="editing" class="edit-form">
-        <h3>Modifier la vente</h3>
+        <h3>Modifier le matériel</h3>
         <div class="row">
           <div class="field">
-            <label>N° Produit</label>
-            <input v-model="editing.product_number" type="text" />
+            <label>N° Matériel</label>
+            <input v-model="editing.numero_materiel" type="text" />
           </div>
           <div class="field">
             <label>Désignation</label>
@@ -46,12 +46,16 @@ async function remove(id: number) {
         </div>
         <div class="row">
           <div class="field">
-            <label>Prix (€)</label>
-            <input v-model.number="editing.price" type="number" step="0.01" />
+            <label>État</label>
+            <select v-model="editing.etat">
+              <option value="Bon">Bon</option>
+              <option value="Mauvais">Mauvais</option>
+              <option value="Abîmé">Abîmé</option>
+            </select>
           </div>
           <div class="field">
             <label>Quantité</label>
-            <input v-model.number="editing.quantity" type="number" />
+            <input v-model.number="editing.quantite" type="number" min="1" />
           </div>
         </div>
         <div class="edit-actions">
@@ -60,30 +64,32 @@ async function remove(id: number) {
         </div>
       </div>
 
-      <table v-if="store.ventes.length">
+      <table v-if="store.materiels.length">
         <thead>
           <tr>
+            <th>N° Matériel</th>
             <th>Désignation</th>
-            <th>Prix (€)</th>
+            <th>État</th>
             <th>Quantité</th>
-            <th>Montant (€)</th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="v in store.ventes" :key="v.id">
-            <td>{{ v.design }}</td>
-            <td>{{ Number(v.price).toFixed(2) }}</td>
-            <td>{{ v.quantity }}</td>
-            <td>{{ (Number(v.price) * Number(v.quantity)).toFixed(2) }}</td>
+          <tr v-for="m in store.materiels" :key="m.id">
+            <td>{{ m.numero_materiel }}</td>
+            <td>{{ m.design }}</td>
+            <td>
+              <span :class="['badge', m.etat.toLowerCase().replace('î', 'i')]">{{ m.etat }}</span>
+            </td>
+            <td>{{ m.quantite }}</td>
             <td class="actions">
-              <button class="btn-edit" @click="startEdit(v)">Modifier</button>
-              <button class="btn-delete" @click="remove(v.id)">Supprimer</button>
+              <button class="btn-edit" @click="startEdit(m)">Modifier</button>
+              <button class="btn-delete" @click="remove(m.id)">Supprimer</button>
             </td>
           </tr>
         </tbody>
       </table>
-      <p v-else class="empty">Aucune vente enregistrée.</p>
+      <p v-else class="empty">Aucun matériel enregistré.</p>
 
       <p v-if="store.message" :class="store.message.includes('réussie') ? 'success' : 'error'">
         {{ store.message }}
@@ -137,13 +143,15 @@ h3 {
   margin-bottom: 0.25rem;
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
   padding: 0.5rem 0.7rem;
   border: 1px solid #ddd;
   border-radius: 6px;
   font-size: 0.9rem;
   box-sizing: border-box;
+  background: white;
 }
 
 .edit-actions {
@@ -178,6 +186,29 @@ tr:hover td {
 .actions {
   display: flex;
   gap: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge.bon {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.badge.mauvais {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.badge.abime {
+  background: #fef3c7;
+  color: #d97706;
 }
 
 button {

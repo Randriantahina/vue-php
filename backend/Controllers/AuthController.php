@@ -19,4 +19,14 @@ class AuthController
 
     echo json_encode($this->authService->login($email, $password));
   }
+
+  public function register(?array $authUser = null)
+  {
+    $data     = json_decode(file_get_contents('php://input'), true);
+    $username = $data['username'] ?? '';
+    $email    = $data['email'] ?? '';
+    $password = $data['password'] ?? '';
+
+    echo json_encode($this->authService->register($username, $email, $password));
+  }
 }

@@ -30,4 +30,20 @@ class AuthRepository
     $stmt->execute(['token' => $token]);
     return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
   }
+
+  public function emailExists(string $email): bool
+  {
+    $stmt = $this->pdo->prepare("SELECT id FROM users WHERE email = :email");
+    $stmt->execute(['email' => $email]);
+    return (bool) $stmt->fetch();
+  }
+
+  public function create(string $username, string $email, string $hashedPassword): int
+  {
+    $stmt = $this->pdo->prepare(
+      "INSERT INTO users (username, email, password) VALUES (:username, :email, :password)"
+    );
+    $stmt->execute(['username' => $username, 'email' => $email, 'password' => $hashedPassword]);
+    return (int) $this->pdo->lastInsertId();
+  }
 }

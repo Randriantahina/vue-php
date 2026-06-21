@@ -13,7 +13,7 @@ function logout() {
 
 <template>
   <nav class="navbar">
-    <span class="brand">Gestion Ventes</span>
+    <span class="brand">Gestion Matériels</span>
     <div class="links">
       <RouterLink to="/ajout">Ajout</RouterLink>
       <RouterLink to="/liste">Liste</RouterLink>

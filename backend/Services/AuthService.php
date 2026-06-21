@@ -15,10 +15,10 @@ class AuthService
   {
     $user = $this->authRepo->findByEmail($email);
     if (!$user) {
-      return ['error' => 'User not found'];
+      return ['error' => 'Utilisateur introuvable'];
     }
     if (!password_verify($password, $user['password'])) {
-      return ['error' => 'Invalid password'];
+      return ['error' => 'Mot de passe incorrect'];
     }
 
     $token = bin2hex(random_bytes(32));
@@ -29,7 +29,20 @@ class AuthService
       'token'    => $token,
       'username' => $user['username'],
       'email'    => $user['email'],
-      'message'  => 'Connexion réussie'
+      'message'  => 'Connexion réussie',
     ];
+  }
+
+  public function register(string $username, string $email, string $password): array
+  {
+    if (empty($username) || empty($email) || empty($password)) {
+      return ['error' => 'Tous les champs sont obligatoires'];
+    }
+    if ($this->authRepo->emailExists($email)) {
+      return ['error' => 'Cet email est déjà utilisé'];
+    }
+
+    $this->authRepo->create($username, $email, password_hash($password, PASSWORD_BCRYPT));
+    return ['success' => true, 'message' => 'Inscription réussie'];
   }
 }

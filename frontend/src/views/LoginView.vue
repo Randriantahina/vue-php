@@ -37,6 +37,9 @@ async function submit() {
         <p v-if="error" class="error">{{ error }}</p>
         <button type="submit">Se connecter</button>
       </form>
+      <p class="link">
+        Pas encore de compte ? <RouterLink to="/register">S'inscrire</RouterLink>
+      </p>
     </div>
   </div>
 </template>
@@ -113,5 +116,22 @@ button:hover {
   color: #dc2626;
   font-size: 0.85rem;
   margin: 0.5rem 0;
+}
+
+.link {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.link a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link a:hover {
+  text-decoration: underline;
 }
 </style>

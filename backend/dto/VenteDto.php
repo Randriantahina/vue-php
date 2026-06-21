@@ -4,29 +4,29 @@ class VenteDto
 {
   public ?int $id = null;
   public ?int $user_id;
-  public string $product_number;
-  public float $price;
-  public int $quantity;
+  public string $numero_materiel;
   public string $design;
+  public string $etat;
+  public int $quantite;
 
   public function __construct(array $data)
   {
     $this->user_id = $data['user_id'] ?? null;
-    $this->product_number = $data['product_number'];
-    $this->price = $data['price'];
-    $this->quantity = $data['quantity'];
+    $this->numero_materiel = $data['numero_materiel'];
     $this->design = $data['design'];
+    $this->etat = $data['etat'];
+    $this->quantite = (int) $data['quantite'];
   }
 
   public function toArray(): array
   {
     return [
-      'id' => $this->id,
-      'user_id' => $this->user_id,
-      'product_number' => $this->product_number,
-      'price' => $this->price,
-      'quantity' => $this->quantity,
-      'design' => $this->design,
+      'id'               => $this->id,
+      'user_id'          => $this->user_id,
+      'numero_materiel'  => $this->numero_materiel,
+      'design'           => $this->design,
+      'etat'             => $this->etat,
+      'quantite'         => $this->quantite,
     ];
   }
 }

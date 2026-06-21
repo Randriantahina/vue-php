@@ -1,20 +1,20 @@
 <?php
 
-class Vente
+class Materiel
 {
   public ?int $id = null;
   public int $user_id;
-  public string $product_number;
-  public float $price;
-  public int $quantity;
+  public string $numero_materiel;
   public string $design;
+  public string $etat;
+  public int $quantite;
 
   public function __construct(array $data)
   {
     $this->user_id = $data['user_id'];
-    $this->product_number = $data['product_number'];
-    $this->price = $data['price'];
-    $this->quantity = $data['quantity'];
+    $this->numero_materiel = $data['numero_materiel'];
     $this->design = $data['design'];
+    $this->etat = $data['etat'];
+    $this->quantite = $data['quantite'];
   }
 }

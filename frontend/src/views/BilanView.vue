@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
-import { Chart, BarController, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from 'chart.js'
+import {
+  Chart,
+  BarController,
+  BarElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Legend,
+} from 'chart.js'
 import { useVentesStore } from '@/stores/ventes'
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip, Legend)
@@ -10,17 +18,17 @@ const canvas = ref<HTMLCanvasElement | null>(null)
 let chart: Chart | null = null
 
 function buildChart() {
-  if (!canvas.value || !store.bilan?.items?.length) return
+  if (!canvas.value || !store.bilan) return
   if (chart) chart.destroy()
   chart = new Chart(canvas.value, {
     type: 'bar',
     data: {
-      labels: store.bilan.items.map((i) => i.design),
+      labels: ['Mauvais', 'Bon', 'Abîmé'],
       datasets: [
         {
-          label: 'Montant (€)',
-          data: store.bilan.items.map((i) => i.montant),
-          backgroundColor: '#2563eb',
+          label: 'Quantité',
+          data: [store.bilan.nb_mauvais, store.bilan.nb_bon, store.bilan.nb_abime],
+          backgroundColor: ['#dc2626', '#16a34a', '#d97706'],
           borderRadius: 6,
         },
       ],
@@ -28,7 +36,7 @@ function buildChart() {
     options: {
       responsive: true,
       plugins: { legend: { display: false } },
-      scales: { y: { beginAtZero: true } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
     },
   })
 }
@@ -45,21 +53,25 @@ watch(() => store.bilan, buildChart)
   <div class="page">
     <div class="stats">
       <div class="stat-card">
-        <span class="label">Montant minimal</span>
-        <span class="value">{{ store.bilan ? Number(store.bilan.min).toFixed(2) : '—' }} €</span>
+        <span class="label">Quantité totale</span>
+        <span class="value">{{ store.bilan ? store.bilan.total_quantite : '—' }}</span>
       </div>
-      <div class="stat-card">
-        <span class="label">Montant maximal</span>
-        <span class="value">{{ store.bilan ? Number(store.bilan.max).toFixed(2) : '—' }} €</span>
+      <div class="stat-card mauvais">
+        <span class="label">Mauvais</span>
+        <span class="value">{{ store.bilan ? store.bilan.nb_mauvais : '—' }}</span>
       </div>
-      <div class="stat-card highlight">
-        <span class="label">Total</span>
-        <span class="value">{{ store.bilan ? Number(store.bilan.total).toFixed(2) : '—' }} €</span>
+      <div class="stat-card bon">
+        <span class="label">Bon</span>
+        <span class="value">{{ store.bilan ? store.bilan.nb_bon : '—' }}</span>
+      </div>
+      <div class="stat-card abime">
+        <span class="label">Abîmé</span>
+        <span class="value">{{ store.bilan ? store.bilan.nb_abime : '—' }}</span>
       </div>
     </div>
 
     <div class="chart-card">
-      <h3>Montant par produit</h3>
+      <h3>Quantité par état</h3>
       <canvas ref="canvas"></canvas>
     </div>
   </div>
@@ -72,7 +84,7 @@ watch(() => store.bilan, buildChart)
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
   margin-bottom: 1.5rem;
 }
@@ -87,9 +99,16 @@ watch(() => store.bilan, buildChart)
   gap: 0.5rem;
 }
 
-.stat-card.highlight {
-  background: #1e3a5f;
-  color: white;
+.stat-card.mauvais {
+  border-left: 4px solid #dc2626;
+}
+
+.stat-card.bon {
+  border-left: 4px solid #16a34a;
+}
+
+.stat-card.abime {
+  border-left: 4px solid #d97706;
 }
 
 .label {
@@ -99,18 +118,10 @@ watch(() => store.bilan, buildChart)
   letter-spacing: 0.5px;
 }
 
-.highlight .label {
-  color: rgba(255, 255, 255, 0.6);
-}
-
 .value {
   font-size: 1.6rem;
   font-weight: 700;
   color: #1e3a5f;
-}
-
-.highlight .value {
-  color: white;
 }
 
 .chart-card {

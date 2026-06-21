@@ -13,22 +13,22 @@ class VenteRepository
 
   public function findAll(): array
   {
-    $stmt = $this->pdo->query("SELECT * FROM sales");
+    $stmt = $this->pdo->query("SELECT * FROM materiels");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
 
   public function create(array $data): int
   {
     $stmt = $this->pdo->prepare(
-      "INSERT INTO sales (user_id, product_number, price, quantity, design)
-       VALUES (:user_id, :product_number, :price, :quantity, :design)"
+      "INSERT INTO materiels (user_id, numero_materiel, design, etat, quantite)
+       VALUES (:user_id, :numero_materiel, :design, :etat, :quantite)"
     );
     $stmt->execute([
-      'user_id'        => $data['user_id'] ?? null,
-      'product_number' => $data['product_number'],
-      'price'          => $data['price'],
-      'quantity'       => $data['quantity'],
-      'design'         => $data['design'],
+      'user_id'         => $data['user_id'] ?? null,
+      'numero_materiel' => $data['numero_materiel'],
+      'design'          => $data['design'],
+      'etat'            => $data['etat'],
+      'quantite'        => $data['quantite'],
     ]);
     return (int) $this->pdo->lastInsertId();
   }
@@ -36,43 +36,47 @@ class VenteRepository
   public function update(int $id, array $data): bool
   {
     $stmt = $this->pdo->prepare(
-      "UPDATE sales SET product_number = :product_number, price = :price,
-       quantity = :quantity, design = :design WHERE id = :id"
+      "UPDATE materiels SET numero_materiel = :numero_materiel, design = :design,
+       etat = :etat, quantite = :quantite WHERE id = :id"
     );
     return $stmt->execute([
-      'id'             => $id,
-      'product_number' => $data['product_number'],
-      'price'          => $data['price'],
-      'quantity'       => $data['quantity'],
-      'design'         => $data['design'],
+      'id'              => $id,
+      'numero_materiel' => $data['numero_materiel'],
+      'design'          => $data['design'],
+      'etat'            => $data['etat'],
+      'quantite'        => $data['quantite'],
     ]);
   }
 
   public function delete(int $id): bool
   {
-    $stmt = $this->pdo->prepare("DELETE FROM sales WHERE id = :id");
+    $stmt = $this->pdo->prepare("DELETE FROM materiels WHERE id = :id");
     return $stmt->execute(['id' => $id]);
   }
 
   public function getBilan(): array
   {
-    $summary = $this->pdo->query("
-      SELECT
-        MIN(price * quantity) AS min,
-        MAX(price * quantity) AS max,
-        SUM(price * quantity) AS total
-      FROM sales
-    ")->fetch(PDO::FETCH_ASSOC);
+    $total = $this->pdo->query("SELECT COALESCE(SUM(quantite), 0) AS total_quantite FROM materiels")
+      ->fetch(PDO::FETCH_ASSOC);
 
-    $items = $this->pdo->query("
-      SELECT design, (price * quantity) AS montant FROM sales
+    $byEtat = $this->pdo->query("
+      SELECT etat, COALESCE(SUM(quantite), 0) AS nb
+      FROM materiels
+      GROUP BY etat
     ")->fetchAll(PDO::FETCH_ASSOC);
 
+    $counts = ['Mauvais' => 0, 'Bon' => 0, 'Abîmé' => 0];
+    foreach ($byEtat as $row) {
+      if (isset($counts[$row['etat']])) {
+        $counts[$row['etat']] = (int) $row['nb'];
+      }
+    }
+
     return [
-      'min'   => (float) $summary['min'],
-      'max'   => (float) $summary['max'],
-      'total' => (float) $summary['total'],
-      'items' => $items,
+      'total_quantite' => (int) $total['total_quantite'],
+      'nb_mauvais'     => $counts['Mauvais'],
+      'nb_bon'         => $counts['Bon'],
+      'nb_abime'       => $counts['Abîmé'],
     ];
   }
 }

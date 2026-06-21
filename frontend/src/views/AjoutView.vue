@@ -4,13 +4,13 @@ import { useVentesStore } from '@/stores/ventes'
 
 const store = useVentesStore()
 
-const form = ref({ product_number: '', design: '', price: 0, quantity: 0 })
+const form = ref({ numero_materiel: '', design: '', etat: 'Bon' as 'Mauvais' | 'Bon' | 'Abîmé', quantite: 1 })
 
 async function submit() {
   store.message = ''
-  await store.createVente({ ...form.value })
+  await store.createMateriel({ ...form.value })
   if (store.message === 'Insertion réussie') {
-    form.value = { product_number: '', design: '', price: 0, quantity: 0 }
+    form.value = { numero_materiel: '', design: '', etat: 'Bon', quantite: 1 }
   }
 }
 </script>
@@ -18,24 +18,28 @@ async function submit() {
 <template>
   <div class="page">
     <div class="card">
-      <h2>Ajouter une vente</h2>
+      <h2>Ajouter un matériel</h2>
       <form @submit.prevent="submit">
         <div class="field">
-          <label>N° Produit</label>
-          <input v-model="form.product_number" type="text" placeholder="P001" required />
+          <label>N° Matériel</label>
+          <input v-model="form.numero_materiel" type="text" placeholder="M001" required />
         </div>
         <div class="field">
           <label>Désignation</label>
-          <input v-model="form.design" type="text" placeholder="Nom du produit" required />
+          <input v-model="form.design" type="text" placeholder="Nom du matériel" required />
         </div>
         <div class="row">
           <div class="field">
-            <label>Prix (€)</label>
-            <input v-model.number="form.price" type="number" min="0" step="0.01" required />
+            <label>État</label>
+            <select v-model="form.etat" required>
+              <option value="Bon">Bon</option>
+              <option value="Mauvais">Mauvais</option>
+              <option value="Abîmé">Abîmé</option>
+            </select>
           </div>
           <div class="field">
             <label>Quantité</label>
-            <input v-model.number="form.quantity" type="number" min="1" required />
+            <input v-model.number="form.quantite" type="number" min="1" required />
           </div>
         </div>
         <button type="submit">Ajouter</button>
@@ -85,7 +89,8 @@ label {
   margin-bottom: 0.3rem;
 }
 
-input {
+input,
+select {
   width: 100%;
   padding: 0.6rem 0.8rem;
   border: 1px solid #ddd;
@@ -93,9 +98,11 @@ input {
   font-size: 0.95rem;
   box-sizing: border-box;
   transition: border-color 0.2s;
+  background: white;
 }
 
-input:focus {
+input:focus,
+select:focus {
   outline: none;
   border-color: #2563eb;
 }

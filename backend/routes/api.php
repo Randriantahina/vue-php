@@ -1,10 +1,11 @@
 <?php
 
 return [
-  ['POST',   '/api/login',        'AuthController',  'login',        false],
-  ['GET',    '/api/ventes',       'VenteController', 'getAllVentes',  true],
-  ['POST',   '/api/ventes',       'VenteController', 'createVente',  true],
-  ['PUT',    '/api/ventes/{id}',  'VenteController', 'updateVente',  true],
-  ['DELETE', '/api/ventes/{id}',  'VenteController', 'deleteVente',  true],
-  ['GET',    '/api/bilan',        'VenteController', 'getBilan',     true],
+  ['POST',   '/api/login',             'AuthController',  'login',        false],
+  ['POST',   '/api/register',          'AuthController',  'register',     false],
+  ['GET',    '/api/materiels',         'VenteController', 'getAllVentes',  true],
+  ['POST',   '/api/materiels',         'VenteController', 'createVente',  true],
+  ['PUT',    '/api/materiels/{id}',    'VenteController', 'updateVente',  true],
+  ['DELETE', '/api/materiels/{id}',    'VenteController', 'deleteVente',  true],
+  ['GET',    '/api/bilan',             'VenteController', 'getBilan',     true],
 ];

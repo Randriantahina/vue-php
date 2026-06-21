@@ -1,21 +1,16 @@
-export interface Vente {
+export interface Materiel {
   id: number
-  product_number: string
+  numero_materiel: string
   design: string
-  price: number
-  quantity: number
-}
-
-export interface BilanItem {
-  design: string
-  montant: number
+  etat: 'Mauvais' | 'Bon' | 'Abîmé'
+  quantite: number
 }
 
 export interface Bilan {
-  min: number
-  max: number
-  total: number
-  items: BilanItem[]
+  total_quantite: number
+  nb_mauvais: number
+  nb_bon: number
+  nb_abime: number
 }
 
 export interface User {

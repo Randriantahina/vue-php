@@ -22,6 +22,19 @@ export const useAuthStore = defineStore('auth', () => {
     return null
   }
 
+  async function register(
+    username: string,
+    email: string,
+    password: string,
+  ): Promise<string | null> {
+    const data = await apiFetch('/api/register', {
+      method: 'POST',
+      body: JSON.stringify({ username, email, password }),
+    })
+    if (data.error) return data.error
+    return null
+  }
+
   function logout() {
     token.value = null
     user.value = null
@@ -29,5 +42,5 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('user')
   }
 
-  return { token, user, isAuthenticated, login, logout }
+  return { token, user, isAuthenticated, login, register, logout }
 })
