@@ -33,13 +33,24 @@ Cela crée la base `sujet24` avec les tables `users` et `materiels`.
 
 ### 2. Backend PHP
 
+**Étape 1 — Installer les dépendances PHP (obligatoire)**
+
+Le dossier `vendor/` n'est pas inclus dans le projet, il faut le générer avec Composer :
+
 ```bash
 cd backend
 composer install
+```
+
+> Si Composer n'est pas installé : https://getcomposer.org/download/
+
+**Étape 2 — Configurer l'environnement**
+
+```bash
 cp .env.exemple .env
 ```
 
-Renseigner les variables dans `.env` :
+Ouvrir `.env` et renseigner les informations de connexion MySQL :
 
 ```
 DB_HOST=
@@ -48,12 +59,13 @@ DB_USERNAME=
 DB_PASSWORD=
 ```
 
-Lancer le serveur PHP :
+**Étape 3 — Lancer le serveur PHP**
 
 ```bash
-cd backend
 php -S localhost:8000
 ```
+
+> Le backend sera accessible sur `http://localhost:8000`
 
 ### 3. Frontend Vue 3
 
